@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stacki. | Product Showcase</title>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+</script>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f8f6;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.viewer-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background: #f8f8f6;
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background: #f8f8f6;
+
+  --min-hotspot-opacity: 1;
+  --max-hotspot-opacity: 1;
+}
+
+/* ANIMATION PANEL */
+
+.control-panel {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  width: max-content;
+  max-width: 95%;
+}
+
+.control-title {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #77766e;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #e6e4dd;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  backdrop-filter: blur(12px);
+}
+
+.control-btn {
+  border: none;
+  cursor: pointer;
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: transparent;
+  color: #55554e;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.control-btn:hover {
+  background: #eeede7;
+}
+
+.control-btn.active {
+  background: #333c32;
+  color: white;
+}
+
+.reset-btn {
+  background: #f2f0e9;
+}
+
+/* COLOUR VARIANTS */
+
+.variant-panel {
+  position: absolute;
+  top: 50%;
+  right: 25px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 14px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #e6e4dd;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+  z-index: 10;
+}
+
+.variant-title,
+.zoom-title {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #77766e;
+}
+
+.variant-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #66665e;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #d8d6cd;
+}
+
+.variant-option.active .color-swatch {
+  box-shadow: 0 0 0 2px #333c32;
+  transform: scale(1.1);
+}
+
+.variant-option.active {
+  color: #333c32;
+}
+
+.beige-swatch { background: #c6bca5; }
+.pink-swatch { background: #e9a1aa; }
+.olive-swatch { background: #4c5030; }
+
+/* ZOOM PANEL */
+
+.zoom-panel {
+  position: absolute;
+  top: 50%;
+  left: 25px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #e6e4dd;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+  z-index: 20;
+}
+
+.zoom-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f0e9;
+  color: #333c32;
+  font-size: 25px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zoom-btn:hover {
+  background: #333c32;
+  color: white;
+}
+
+.zoom-reset {
+  font-size: 19px;
+}
+
+/* CAMERA VIEWS */
+
+.view-panel {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #e6e4dd;
+  border-radius: 40px;
+  z-index: 10;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: #66665e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background: #333c32;
+  color: white;
+}
+
+/* HOTSPOTS */
+
+.Hotspot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #333c32;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 0 0 4px rgba(50,50,50,0.18);
+  transition: transform 0.2s ease;
+  pointer-events: auto;
+}
+
+.Hotspot:hover,
+.Hotspot.active {
+  transform: scale(1.25);
+  background: #6c8069;
+}
+
+.HotspotAnnotation {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  color: #333c32;
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+  display: none;
+  pointer-events: none;
+}
+
+.Hotspot.active .HotspotAnnotation {
+  display: block;
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e6e4dd;
+}
+
+.update-bar {
+  height: 100%;
+  width: 0%;
+  background: #333c32;
+  transition: width 0.2s ease;
+}
+
+.progress-bar.hide {
+  display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .control-panel {
+    top: 15px;
+  }
+
+  .button-group {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .control-btn {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .variant-panel {
+    right: 10px;
+    padding: 12px 9px;
+    gap: 12px;
+  }
+
+  .color-swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .zoom-panel {
+    left: 10px;
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .zoom-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 21px;
+  }
+
+  .view-panel {
+    bottom: 18px;
+    gap: 2px;
+    padding: 6px;
+  }
+
+  .view-btn {
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="viewer-container">
+
+<model-viewer
+  id="stackiViewer"
+  src="Adawiyyah_2504627G.glb"
+  camera-controls
+  shadow-intensity="1"
+  exposure="0.91"
+  tone-mapping="neutral"
+  ar
+  ar-modes="webxr scene-viewer quick-look"
+  interpolation-decay="200">
+
+  <!-- PROGRESS -->
+
+  <div class="progress-bar hide" slot="progress-bar">
+    <div class="update-bar"></div>
+  </div>
+
+  <!-- HOTSPOT 1 -->
+
+  <button class="Hotspot"
+    slot="hotspot-1"
+    data-position="0.007 0.084 -0.006"
+    data-normal="0 1 0"
+    aria-label="Top Lid"
+    type="button">
+
+    <span class="HotspotAnnotation">Top Lid</span>
+
+  </button>
+
+  <!-- HOTSPOT 2 -->
+
+  <button class="Hotspot"
+    slot="hotspot-2"
+    data-position="0.007 0.065 0.028"
+    data-normal="0 0 1"
+    aria-label="1st Compartment"
+    type="button">
+
+    <span class="HotspotAnnotation">1st Compartment</span>
+
+  </button>
+
+  <!-- HOTSPOT 3 -->
+
+  <button class="Hotspot"
+    slot="hotspot-3"
+    data-position="0.007 0.041 0.028"
+    data-normal="0 0 1"
+    aria-label="2nd Compartment"
+    type="button">
+
+    <span class="HotspotAnnotation">2nd Compartment</span>
+
+  </button>
+
+  <!-- HOTSPOT 4 -->
+
+  <button class="Hotspot"
+    slot="hotspot-4"
+    data-position="0.007 0.014 0.028"
+    data-normal="0 0 1"
+    aria-label="3rd Compartment"
+    type="button">
+
+    <span class="HotspotAnnotation">3rd Compartment</span>
+
+  </button>
+
+</model-viewer>
+
+<!-- ZOOM CONTROLS -->
+
+<div class="zoom-panel">
+
+  <div class="zoom-title">ZOOM</div>
+
+  <button class="zoom-btn" onclick="zoomIn()">+</button>
+
+  <button class="zoom-btn" onclick="zoomOut()">−</button>
+
+  <button class="zoom-btn zoom-reset" onclick="resetZoom()">↺</button>
+
+</div>
+
+<!-- ANIMATION CONTROLS -->
+
+<div class="control-panel">
+
+  <div class="control-title">STACKI. PRODUCT SHOWCASE</div>
+
+  <div class="button-group">
+
+    <button class="control-btn"
+      onclick="playAnimation('A', this)">
+      Open Lid
+    </button>
+
+    <button class="control-btn"
+      onclick="playAnimation('B', this)">
+      Exploded View
+    </button>
+
+    <button class="control-btn"
+      onclick="playAnimation('C', this)">
+      Display
+    </button>
+
+    <button class="control-btn reset-btn"
+      onclick="resetAnimation()">
+      ↺ Reset
+    </button>
+
+  </div>
+
+</div>
+
+<!-- COLOUR VARIANTS -->
+
+<div class="variant-panel">
+
+  <div class="variant-title">COLOURS</div>
+
+  <button class="variant-option active"
+    onclick="changeVariant('V1', this)">
+    <span class="color-swatch beige-swatch"></span>
+    <span>BEIGE</span>
+  </button>
+
+  <button class="variant-option"
+    onclick="changeVariant('V2', this)">
+    <span class="color-swatch pink-swatch"></span>
+    <span>PINK</span>
+  </button>
+
+  <button class="variant-option"
+    onclick="changeVariant('V3', this)">
+    <span class="color-swatch olive-swatch"></span>
+    <span>OLIVE</span>
+  </button>
+
+</div>
+
+<!-- CAMERA VIEWS -->
+
+<div class="view-panel">
+
+  <button class="view-btn"
+    onclick="changeView('top', this)">
+    TOP VIEW
+  </button>
+
+  <button class="view-btn active"
+    onclick="changeView('front', this)">
+    FRONT VIEW
+  </button>
+
+  <button class="view-btn"
+    onclick="changeView('side', this)">
+    SIDE VIEW
+  </button>
+
+</div>
+
+</div>
+
+<script>
+
+const viewer = document.querySelector("#stackiViewer");
+
+let currentAnimation = null;
+let isPaused = true;
+let followFrame = null;
+
+let baseTarget = null;
+let baseRadius = null;
+
+let viewTheta = 0;
+let viewPhi = Math.PI / 2;
+
+let animationStartOrbit = null;
+
+let zoomFactor = 1;
+
+const zoomStep = 1.15;
+const minZoom = 0.5;
+const maxZoom = 3;
+
+/* CAMERA FOLLOW SETTINGS */
+
+const cameraFollow = {
+
+  A: {
+    x: 0.012,
+    y: 0,
+    z: 0.048,
+    zoom: 1.45
+  },
+
+  B: {
+    x: 0,
+    y: 0,
+    z: 0.028,
+    zoom: 1.40
+  },
+
+  C: {
+    x: 0.145,
+    y: 0,
+    z: 0,
+    zoom: 1.70
+  }
+
+};
+
+/* HOTSPOT SETUP */
+
+function setupHotspots() {
+
+  const hotspots = viewer.querySelectorAll(".Hotspot");
+
+  hotspots.forEach((hotspot) => {
+
+    const info = viewer.queryHotspot(hotspot.slot);
+
+    if (info) {
+      console.log(
+        "HOTSPOT READY:",
+        hotspot.getAttribute("aria-label"),
+        info.position
+      );
+    } else {
+      console.warn(
+        "HOTSPOT NOT FOUND:",
+        hotspot.slot
+      );
+    }
+
+  });
+
+}
+
+/* LOADING PROGRESS */
+
+viewer.addEventListener("progress", (event) => {
+
+  const progressBar = viewer.querySelector(".progress-bar");
+  const updatingBar = viewer.querySelector(".update-bar");
+
+  if (!progressBar || !updatingBar) return;
+
+  updatingBar.style.width =
+    `${event.detail.totalProgress * 100}%`;
+
+  if (event.detail.totalProgress === 1) {
+    progressBar.classList.add("hide");
+  } else {
+    progressBar.classList.remove("hide");
+  }
+
+});
+
+/* MODEL LOADED */
+
+viewer.addEventListener("load", () => {
+
+  console.log("Stacki model loaded!");
+
+  console.log(
+    "Available animations:",
+    viewer.availableAnimations
+  );
+
+  const target = viewer.getCameraTarget();
+
+  baseTarget = {
+    x: target.x,
+    y: target.y,
+    z: target.z
+  };
+
+  viewer.variantName = "V1";
+
+  viewer.cameraOrbit = "0deg 90deg auto";
+
+  requestAnimationFrame(() => {
+
+    const fittedOrbit = viewer.getCameraOrbit();
+
+    baseRadius = fittedOrbit.radius * 1.40;
+
+    zoomFactor = 1;
+
+    viewer.cameraOrbit =
+      `${viewTheta}rad ${viewPhi}rad ${baseRadius}m`;
+
+    setTimeout(setupHotspots, 500);
+
+  });
+
+});
+
+/* CHANGE COLOUR */
+
+function changeVariant(variantName, button) {
+
+  viewer.variantName = variantName;
+
+  document.querySelectorAll(".variant-option")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+}
+
+/* ZOOM */
+
+function getAnimationBaseRadius() {
+
+  if (!currentAnimation || !animationStartOrbit) {
+    return baseRadius;
+  }
+
+  const duration = viewer.duration;
+
+  if (!duration || !Number.isFinite(duration)) {
+    return baseRadius;
+  }
+
+  const progress = Math.max(
+    0,
+    Math.min(viewer.currentTime / duration, 1)
+  );
+
+  const fasterProgress = Math.min(progress * 1.6, 1);
+
+  const eased = 1 - Math.pow(1 - fasterProgress, 3);
+
+  const movement = cameraFollow[currentAnimation];
+
+  const startRadius = animationStartOrbit.radius;
+  const endRadius = startRadius * movement.zoom;
+
+  return startRadius + (endRadius - startRadius) * eased;
+
+}
+
+function updateCameraZoom() {
+
+  if (!baseRadius) return;
+
+  const radius = getAnimationBaseRadius() / zoomFactor;
+
+  viewer.cameraOrbit =
+    `${viewTheta}rad ${viewPhi}rad ${radius}m`;
+
+}
+
+function zoomIn() {
+
+  if (!baseRadius) return;
+
+  zoomFactor = Math.min(
+    zoomFactor * zoomStep,
+    maxZoom
+  );
+
+  updateCameraZoom();
+
+}
+
+function zoomOut() {
+
+  if (!baseRadius) return;
+
+  zoomFactor = Math.max(
+    zoomFactor / zoomStep,
+    minZoom
+  );
+
+  updateCameraZoom();
+
+}
+
+function resetZoom() {
+
+  if (!baseRadius) return;
+
+  zoomFactor = 1;
+
+  updateCameraZoom();
+
+}
+
+/* CAMERA FOLLOW */
+
+function stopCameraFollow() {
+
+  if (followFrame !== null) {
+
+    cancelAnimationFrame(followFrame);
+
+    followFrame = null;
+
+  }
+
+}
+
+function setCameraToHome() {
+
+  if (!baseTarget || !baseRadius) return;
+
+  zoomFactor = 1;
+
+  viewer.cameraTarget =
+    `${baseTarget.x}m ${baseTarget.y}m ${baseTarget.z}m`;
+
+  viewer.cameraOrbit =
+    `${viewTheta}rad ${viewPhi}rad ${baseRadius}m`;
+
+}
+
+/* PLAY ANIMATION */
+
+function playAnimation(name, button) {
+
+  if (!viewer.availableAnimations ||
+      !viewer.availableAnimations.includes(name)) {
+
+    console.error(
+      `Animation "${name}" was not found.`,
+      viewer.availableAnimations
+    );
+
+    return;
+
+  }
+
+  if (!baseTarget || !baseRadius) return;
+
+  stopCameraFollow();
+
+  setCameraToHome();
+
+  animationStartOrbit = {
+    theta: viewTheta,
+    phi: viewPhi,
+    radius: baseRadius
+  };
+
+  currentAnimation = name;
+  isPaused = false;
+
+  document.querySelectorAll(".control-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  viewer.pause();
+
+  viewer.animationName = name;
+  viewer.currentTime = 0;
+  viewer.animationLoop = false;
+
+  viewer.play({ repetitions: 1 });
+
+  followFrame = requestAnimationFrame(followAnimation);
+
+}
+
+/* FOLLOW ANIMATION */
+
+function followAnimation() {
+
+  if (!currentAnimation ||
+      isPaused ||
+      !baseTarget ||
+      !animationStartOrbit) {
+
+    followFrame = null;
+    return;
+
+  }
+
+  const duration = viewer.duration;
+
+  if (!duration || !Number.isFinite(duration)) {
+
+    followFrame = requestAnimationFrame(followAnimation);
+    return;
+
+  }
+
+  const progress = Math.max(
+    0,
+    Math.min(viewer.currentTime / duration, 1)
+  );
+
+  const fasterProgress = Math.min(progress * 1.6, 1);
+
+  const eased = 1 - Math.pow(1 - fasterProgress, 3);
+
+  const movement = cameraFollow[currentAnimation];
+
+  const targetX = baseTarget.x + movement.x * eased;
+  const targetY = baseTarget.y + movement.y * eased;
+  const targetZ = baseTarget.z + movement.z * eased;
+
+  viewer.cameraTarget =
+    `${targetX}m ${targetY}m ${targetZ}m`;
+
+  const startRadius = animationStartOrbit.radius;
+  const endRadius = startRadius * movement.zoom;
+
+  const radius =
+    startRadius + (endRadius - startRadius) * eased;
+
+  viewer.cameraOrbit =
+    `${viewTheta}rad ${viewPhi}rad ${radius / zoomFactor}m`;
+
+  if (progress < 1) {
+
+    followFrame = requestAnimationFrame(followAnimation);
+
+  } else {
+
+    followFrame = null;
+
+  }
+
+}
+
+/* RESET ANIMATION */
+
+function resetAnimation() {
+
+  stopCameraFollow();
+
+  currentAnimation = null;
+  isPaused = true;
+
+  viewer.pause();
+
+  if (viewer.animationName) {
+    viewer.currentTime = 0;
+    viewer.pause();
+  }
+
+  setCameraToHome();
+
+  document.querySelectorAll(".control-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+  document.querySelectorAll(".Hotspot")
+    .forEach(hotspot => hotspot.classList.remove("active"));
+
+}
+
+/* ANIMATION FINISHED */
+
+viewer.addEventListener("finished", () => {
+
+  if (!currentAnimation ||
+      !baseTarget ||
+      !animationStartOrbit) return;
+
+  stopCameraFollow();
+
+  viewer.pause();
+  isPaused = true;
+
+  const movement = cameraFollow[currentAnimation];
+
+  viewer.cameraTarget =
+    `${baseTarget.x + movement.x}m ` +
+    `${baseTarget.y + movement.y}m ` +
+    `${baseTarget.z + movement.z}m`;
+
+  const finalRadius =
+    animationStartOrbit.radius *
+    movement.zoom /
+    zoomFactor;
+
+  viewer.cameraOrbit =
+    `${viewTheta}rad ${viewPhi}rad ${finalRadius}m`;
+
+});
+
+/* CAMERA VIEWS */
+
+function changeView(view, button) {
+
+  document.querySelectorAll(".view-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  if (view === "top") {
+
+    viewTheta = 0;
+    viewPhi = 0.1;
+
+  } else if (view === "front") {
+
+    viewTheta = 0;
+    viewPhi = Math.PI / 2;
+
+  } else if (view === "side") {
+
+    viewTheta = Math.PI / 2;
+    viewPhi = Math.PI / 2;
+
+  }
+
+  if (currentAnimation && animationStartOrbit) {
+
+    animationStartOrbit.theta = viewTheta;
+    animationStartOrbit.phi = viewPhi;
+
+  }
+
+  updateCameraZoom();
+
+}
+
+/* HOTSPOT INTERACTIONS */
+
+const hotspots = viewer.querySelectorAll(".Hotspot");
+
+hotspots.forEach((hotspot) => {
+
+  hotspot.addEventListener("click", (event) => {
+
+    event.stopPropagation();
+
+    hotspots.forEach((item) => {
+
+      if (item !== hotspot) {
+        item.classList.remove("active");
+      }
+
+    });
+
+    hotspot.classList.toggle("active");
+
+  });
+
+});
+
+/* CLOSE HOTSPOT LABELS */
+
+viewer.addEventListener("click", (event) => {
+
+  if (!event.target.closest(".Hotspot")) {
+
+    hotspots.forEach((hotspot) => {
+      hotspot.classList.remove("active");
+    });
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

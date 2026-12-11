@@ -1,0 +1,23 @@
+<model-viewer src="Adawiyyah_2504627G.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" animation-name="A" exposure="0.91">
+    <button class="Hotspot" slot="hotspot-4" data-surface="2 0 1224 1225 1226 -2658.694 28897.219 -26237.526" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Top Lid</div>
+    </button><button class="Hotspot" slot="hotspot-5" data-surface="3 0 173040 173041 173042 -20837.762 -4635.336 25474.099" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">1st compartment
+        </div>
+    </button><button class="Hotspot" slot="hotspot-6" data-surface="1 0 12011 11941 11944 -35422.730 -1599.136 37022.865" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">2nd compartment
+        </div>
+    </button><button class="Hotspot" slot="hotspot-7" data-surface="0 0 61365 61366 61367 -13928.055 -23557.342 37486.397" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">3rd compartment
+        </div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+    <button slot="ar-button" id="ar-button">
+        View in your space
+    </button>
+    <div id="ar-prompt">
+        <img src="https://modelviewer.dev/shared-assets/icons/hand.png">
+    </div>
+</model-viewer>
